@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soukino-tv</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:system-ui,sans-serif;color:#fff;
+ background:#1b1b3a url(bg.jpg) center/cover fixed no-repeat}
+body::before{content:"";position:fixed;inset:0;background:rgba(10,10,40,.35);z-index:-1}
+.wrap{max-width:480px;margin:auto;padding:1.2rem 1rem 3rem;text-align:center}
+.glass{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lang{display:inline-flex;float:right;border-radius:999px;padding:4px}
+.lang button{background:none;border:0;color:#fff;padding:.5rem 1rem;border-radius:999px;font-size:1rem}
+.lang button.on{background:rgba(255,255,255,.25)}
+.avatar{clear:both;display:block;width:220px;height:220px;border-radius:50%;
+ object-fit:cover;margin:2rem auto 1.5rem;border:3px solid rgba(255,255,255,.5);
+ box-shadow:0 0 30px rgba(160,140,255,.7)}
+h1{font-size:2.6rem;margin-bottom:1rem}
+.social{display:flex;justify-content:center;gap:1.1rem;font-size:1.9rem;margin-bottom:1.5rem}
+.social a{color:#fff}
+.tabs{display:flex;border-radius:999px;padding:6px;margin-bottom:1rem}
+.tabs button{flex:1;background:none;border:0;color:#fff;padding:.9rem;
+ border-radius:999px;font-size:1.1rem}
+.tabs button.on{background:rgba(255,255,255,.25)}
+.panel{display:none}.panel.on{display:block}
+.link{display:flex;align-items:center;gap:.8rem;border-radius:999px;
+ padding:.8rem 1.2rem .8rem .8rem;margin-bottom:1rem;color:#fff;text-decoration:none;min-height:72px}
+.link img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.link span{flex:1;font-size:1.1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang glass">
+    <button class="on" data-l="th">TH</button><button data-l="en">EN</button>
+  </div>
+  <img class="avatar" src="avatar-new.png" alt="avatar">
+  <h1>Soukino-tv</h1>
+
+  <div class="social">
+    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+    <a href="#"><i class="fa-brands fa-discord"></i></a>
+  </div>
+
+  <div class="tabs glass">
+    <button class="on" data-t="links" data-th="ลิงก์" data-en="Links"></button>
+    <button data-t="shop" data-th="ตลาด" data-en="Shop"></button>
+  </div>
+
+  <div class="panel on" id="links">
+    <a class="link glass" href="https://ezdn.app/soukino" target="_blank" rel="noopener"><img src="cover.png"><span data-th="โดเนท" data-en="Donate"></span></a>
+    <a class="link glass" href="wallpaper.png" download><img src="cover.png"><span data-th="ฟรีวอลเปเปอร์" data-en="Free Wallpapers"></span></a>
+  </div>
+  <div class="panel" id="shop">
+    <a class="link glass" href="#"><img src="cover.png"><span data-th="สินค้าของฉัน" data-en="My Products"></span></a>
+  </div>
+</div>
+
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-th]').forEach(e=>e.textContent=e.dataset[l]);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.documentElement.lang=l;
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button,.panel').forEach(e=>e.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
+});
+setLang('th');
+</script>
+</body>
+</html>
