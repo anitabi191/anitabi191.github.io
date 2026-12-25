@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ฟรีวอลเปเปอร์ | Soukino-tv</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:system-ui,sans-serif;color:#fff;background:#14152f}
+.wrap{max-width:1000px;margin:auto;padding:1.2rem 1rem 3rem}
+.top{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.back{color:#fff;text-decoration:none;background:rgba(255,255,255,.15);padding:.5rem 1rem;border-radius:999px}
+h1{font-size:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem 1rem}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{text-align:center}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;background:#c9d1db;display:block}
+.dl{display:inline-block;margin-top:.7rem;padding:.5rem 1.6rem;background:#4f52ff;color:#fff;border-radius:999px;text-decoration:none;font-weight:600}
+.pager{display:flex;justify-content:center;gap:.4rem;margin:2rem auto 0;width:fit-content;padding:.35rem;border-radius:999px;background:#c9d1db}
+.pager button{width:34px;height:34px;border:0;border-radius:50%;background:#14152f;color:#fff;font-size:1rem}
+.pager button.on{background:#4f52ff}
+.pager span{width:34px;line-height:34px;text-align:center;color:#14152f}
+.empty{text-align:center;opacity:.7;padding:3rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="index.html">← กลับ</a><h1>ฟรีวอลเปเปอร์</h1></div>
+  <div class="grid" id="grid"></div>
+  <div class="pager" id="pager"></div>
+</div>
+<script>
+const PER=8;
+let list=[],page=1;
+const grid=document.getElementById('grid'),pager=document.getElementById('pager');
+function render(){
+  const total=Math.ceil(list.length/PER);
+  grid.innerHTML='';
+  list.slice((page-1)*PER,page*PER).forEach(n=>{
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<img loading="lazy" alt="" src="wallpapers/thumbs/${n}" onerror="this.onerror=null;this.src='wallpapers/${n}'"><a class="dl" href="wallpapers/${n}" download>ดาวน์โหลด</a>`;
+    grid.appendChild(c);
+  });
+  pager.innerHTML='';
+  pager.style.display=total>1?'flex':'none';
+  let last=0;
+  for(let i=1;i<=total;i++){
+    if(i===1||i===total||Math.abs(i-page)<=1){
+      const b=document.createElement('button');
+      b.textContent=i;
+      if(i===page)b.className='on';
+      b.onclick=()=>{page=i;render();window.scrollTo(0,0)};
+      pager.appendChild(b);last=i;
+    }else if(last!==-1){
+      const s=document.createElement('span');
+      s.textContent='…';pager.appendChild(s);last=-1;
+    }
+  }
+}
+fetch('wallpapers/list.json').then(r=>r.json()).then(d=>{
+  list=d;if(!list.length)throw 0;render();
+}).catch(()=>{
+  grid.style.display='block';
+  grid.innerHTML='<p class="empty">ยังไม่มีรูปวอลเปเปอร์</p>';
+});
+</script>
+</body>
+</html>
