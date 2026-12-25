@@ -1,4 +1,5 @@
 #!/bin/bash
+shopt -s nocaseglob nullglob
 cd ~/myweb
 mkdir -p wallpapers/thumbs
 for f in wallpapers/*.{jpg,jpeg,png,webp}; do
