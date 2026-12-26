@@ -2,67 +2,238 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ฟรีวอลเปเปอร์ | Soukino</title>
+<meta name="theme-color" content="#07061a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-*{box-sizing:border-box;margin:0}
-body{min-height:100vh;font-family:system-ui,sans-serif;color:#fff;background:#14152f}
-.wrap{max-width:1000px;margin:auto;padding:1.2rem 1rem 3rem}
-.top{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
-.back{color:#fff;text-decoration:none;background:rgba(255,255,255,.15);padding:.5rem 1rem;border-radius:999px}
-h1{font-size:1.5rem}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem 1rem}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{text-align:center}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;background:#c9d1db;display:block}
-.dl{display:inline-block;margin-top:.7rem;padding:.5rem 1.6rem;background:#4f52ff;color:#fff;border-radius:999px;text-decoration:none;font-weight:600}
-.pager{display:flex;justify-content:center;gap:.4rem;margin:2rem auto 0;width:fit-content;padding:.35rem;border-radius:999px;background:#c9d1db}
-.pager button{width:34px;height:34px;border:0;border-radius:50%;background:#14152f;color:#fff;font-size:1rem}
-.pager button.on{background:#4f52ff}
-.pager span{width:34px;line-height:34px;text-align:center;color:#14152f}
-.empty{text-align:center;opacity:.7;padding:3rem 0}
+:root{
+  --bg:#07061a;--text:#f4f3ff;--muted:#9795b8;
+  --glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);
+  --violet:#8b5cf6;--violet-d:#6d28d9;--sky:#38bdf8;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;font-family:'Prompt',system-ui,sans-serif;color:var(--text);overflow-x:hidden}
+
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;
+  background:
+    radial-gradient(40% 35% at 25% 15%,rgba(124,58,237,.30),transparent 70%),
+    radial-gradient(38% 32% at 80% 85%,rgba(14,165,233,.22),transparent 70%),
+    radial-gradient(30% 28% at 72% 30%,rgba(236,72,153,.10),transparent 70%);
+  animation:aurora 18s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 56px);
+  -webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+@keyframes aurora{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,3%,0) scale(1.12)}}
+
+.page{animation:pageIn .6s var(--ease) backwards}
+body.leaving .page{opacity:0;transform:translateY(10px) scale(.985);filter:blur(4px);transition:opacity .28s ease,transform .28s ease,filter .28s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.wrap{width:min(100%,1000px);margin:0 auto;padding:max(1rem,env(safe-area-inset-top)) 1.1rem 2.5rem}
+.top{display:flex;justify-content:space-between;align-items:center}
+
+.back{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;color:#fff;text-decoration:none;font-size:.85rem;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
+.back i{font-size:.75rem;transition:transform .25s var(--ease)}
+.back:hover,.back:focus-visible{border-color:rgba(139,92,246,.65);box-shadow:0 0 18px rgba(139,92,246,.35);outline:none}
+.back:hover i{transform:translateX(-3px)}
+
+.lang{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lang i{font-size:.75rem;color:var(--muted);margin:0 .3rem 0 .55rem}
+.lang button{border:0;background:none;color:var(--muted);font:500 .8rem 'Prompt',sans-serif;padding:.38rem .8rem;border-radius:999px;cursor:pointer;transition:color .25s,background .25s,box-shadow .25s}
+.lang button.on{color:#fff;background:linear-gradient(135deg,var(--violet),var(--violet-d));box-shadow:0 0 14px rgba(139,92,246,.55)}
+
+.title{text-align:center;font:600 1.9rem/1.2 'Prompt',sans-serif;margin:1.6rem 0 1.6rem;text-shadow:0 0 24px rgba(139,92,246,.85),0 0 2px rgba(255,255,255,.5)}
+
+/* ตารางรูป */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.15rem .9rem;transition:opacity .22s ease,transform .22s ease}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:1.5rem 1.1rem}}
+.grid.swap{opacity:0;transform:translateY(8px)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 0}
+
+.wp{display:flex;flex-direction:column;gap:.6rem;animation:rise .6s var(--ease) backwards;animation-delay:calc(var(--i) * 50ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* กรอบรูป: เริ่มจากกล่องโครงเรืองแสงวิ่ง แล้วรูปค่อยๆ ปรากฏทีละรูป */
+.thumb{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#12112b;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);transform:translateX(-100%);animation:shimmer 1.5s infinite}
+.thumb.loaded::after{display:none}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity .7s ease,transform .9s var(--ease)}
+.thumb.loaded img{opacity:1;transform:none;transition-delay:calc(var(--i) * 70ms)}
+.wp.ready:hover .thumb{transform:translateY(-3px);box-shadow:0 12px 30px rgba(124,58,237,.32)}
+
+/* ปุ่มดาวน์โหลด: จางอยู่จนกว่ารูปจะโหลดเสร็จ */
+.dl{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem .8rem;border-radius:12px;color:#fff;text-decoration:none;font-size:.86rem;font-weight:500;background:linear-gradient(90deg,#7c3aed,#0ea5e9);opacity:.35;pointer-events:none;transition:opacity .5s ease,transform .25s var(--ease),box-shadow .25s}
+.wp.ready .dl{opacity:1;pointer-events:auto;transition-delay:calc(var(--i) * 70ms),0s,0s}
+.wp.ready .dl:hover,.wp.ready .dl:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(99,102,241,.5);outline:none;transition-delay:0s}
+
+/* เลขหน้า */
+.pager{display:flex;gap:.3rem;width:fit-content;margin:2rem auto 0;padding:.35rem;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.pager button{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);font:500 .9rem 'Prompt',sans-serif;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .25s var(--ease)}
+.pager button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.pager button.on{color:#fff;background:linear-gradient(135deg,var(--violet),var(--violet-d));box-shadow:0 0 14px rgba(139,92,246,.6);transform:scale(1.06)}
+.pager span{width:30px;line-height:36px;text-align:center;color:var(--muted)}
+
+.foot{margin-top:2rem;text-align:center;color:var(--muted);font-size:.72rem}
+
+.rise{animation:riseIn .7s var(--ease) backwards;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top"><a class="back" href="index.html">← กลับ</a><h1>ฟรีวอลเปเปอร์</h1></div>
-  <div class="grid" id="grid"></div>
-  <div class="pager" id="pager"></div>
-</div>
+<main class="wrap page">
+
+  <div class="top rise" style="--d:0">
+    <a class="back" href="index.html" data-go><i class="fa-solid fa-arrow-left"></i><span data-i="back"></span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <i class="fa-solid fa-globe" aria-hidden="true"></i>
+      <button type="button" data-l="th">TH</button>
+      <button type="button" data-l="en">EN</button>
+    </div>
+  </div>
+
+  <h1 class="title rise" style="--d:120" data-i="title"></h1>
+
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <nav class="pager" id="pager" aria-label="Pages"></nav>
+
+  <p class="foot">© 2026 Soukino</p>
+</main>
+
 <script>
-const PER=8;
-let list=[],page=1;
-const grid=document.getElementById('grid'),pager=document.getElementById('pager');
-function render(){
-  const total=Math.ceil(list.length/PER);
-  grid.innerHTML='';
-  list.slice((page-1)*PER,page*PER).forEach(n=>{
-    const c=document.createElement('div');c.className='card';
-    c.innerHTML=`<img loading="lazy" alt="" src="wallpapers/thumbs/${n}" onerror="this.onerror=null;this.src='wallpapers/${n}'"><a class="dl" href="wallpapers/${n}" download>ดาวน์โหลด</a>`;
-    grid.appendChild(c);
-  });
-  pager.innerHTML='';
-  pager.style.display=total>1?'flex':'none';
-  let last=0;
-  for(let i=1;i<=total;i++){
-    if(i===1||i===total||Math.abs(i-page)<=1){
-      const b=document.createElement('button');
-      b.textContent=i;
-      if(i===page)b.className='on';
-      b.onclick=()=>{page=i;render();window.scrollTo(0,0)};
-      pager.appendChild(b);last=i;
-    }else if(last!==-1){
-      const s=document.createElement('span');
-      s.textContent='…';pager.appendChild(s);last=-1;
+(function(){
+  var T={
+    th:{back:'กลับ',title:'ฟรีวอลเปเปอร์',dl:'ดาวน์โหลด',empty:'ยังไม่มีรูปวอลเปเปอร์',page:'ฟรีวอลเปเปอร์ | Soukino'},
+    en:{back:'Back',title:'Free Wallpapers',dl:'Download',empty:'No wallpapers yet',page:'Free Wallpapers | Soukino'}
+  };
+  var PER=8,list=[],page=1,lang='th';
+  try{lang=localStorage.getItem('lang')||'th'}catch(e){}
+  if(!T[lang])lang='th';
+
+  var grid=document.getElementById('grid'),pager=document.getElementById('pager');
+
+  function applyLang(){
+    document.documentElement.lang=lang;
+    document.title=T[lang].page;
+    document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=T[lang][e.dataset.i]});
+    document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===lang)});
+  }
+  function setLang(l){
+    lang=l;
+    try{localStorage.setItem('lang',l)}catch(e){}
+    applyLang();
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+
+  function card(name,i){
+    var w=document.createElement('div');
+    w.className='wp';
+    w.style.setProperty('--i',i);
+
+    var t=document.createElement('div');
+    t.className='thumb';
+    var img=new Image();
+    img.alt='';
+    img.decoding='async';
+    function done(){t.classList.add('loaded');w.classList.add('ready')}
+    img.onload=done;
+    img.onerror=function(){
+      if(!img.dataset.fb){img.dataset.fb='1';img.src='wallpapers/'+name}
+      else done();
+    };
+    img.src='wallpapers/thumbs/'+name;
+    t.appendChild(img);
+
+    var a=document.createElement('a');
+    a.className='dl';
+    a.href='wallpapers/'+name;
+    a.setAttribute('download','');
+    a.innerHTML='<i class="fa-solid fa-download"></i><span data-i="dl"></span>';
+
+    w.appendChild(t);
+    w.appendChild(a);
+    return w;
+  }
+
+  function render(){
+    var total=Math.ceil(list.length/PER);
+    grid.innerHTML='';
+    list.slice((page-1)*PER,page*PER).forEach(function(n,i){grid.appendChild(card(n,i))});
+    renderPager(total);
+    applyLang();
+  }
+
+  function renderPager(total){
+    pager.innerHTML='';
+    pager.style.display=total>1?'flex':'none';
+    var last=0;
+    for(var i=1;i<=total;i++){
+      if(i===1||i===total||Math.abs(i-page)<=1){
+        (function(n){
+          var b=document.createElement('button');
+          b.type='button';
+          b.textContent=n;
+          if(n===page)b.className='on';
+          b.onclick=function(){go(n)};
+          pager.appendChild(b);
+        })(i);
+        last=i;
+      }else if(last!==-1){
+        var s=document.createElement('span');
+        s.textContent='…';
+        pager.appendChild(s);
+        last=-1;
+      }
     }
   }
-}
-fetch('wallpapers/list.json').then(r=>r.json()).then(d=>{
-  list=d;if(!list.length)throw 0;render();
-}).catch(()=>{
-  grid.style.display='block';
-  grid.innerHTML='<p class="empty">ยังไม่มีรูปวอลเปเปอร์</p>';
-});
+
+  function go(n){
+    if(n===page)return;
+    grid.classList.add('swap');
+    setTimeout(function(){
+      page=n;
+      render();
+      grid.classList.remove('swap');
+      window.scrollTo({top:0,behavior:'smooth'});
+    },220);
+  }
+
+  applyLang();
+  fetch('wallpapers/list.json',{cache:'no-cache'})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      list=d;
+      if(!list.length)throw 0;
+      render();
+    })
+    .catch(function(){
+      grid.innerHTML='<p class="empty" data-i="empty"></p>';
+      pager.style.display='none';
+      applyLang();
+    });
+
+  // เปลี่ยนหน้าแบบจางออกก่อน
+  document.querySelectorAll('a[data-go]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+      e.preventDefault();
+      document.body.classList.add('leaving');
+      var href=a.href;
+      setTimeout(function(){location.href=href},280);
+    });
+  });
+  window.addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('leaving')});
+})();
 </script>
 </body>
 </html>
